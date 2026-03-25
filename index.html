@@ -3,280 +3,186 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Table Master Pro 🔢</title>
+<title>History of Zero</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 
-<!-- FLOATING BACKGROUND NUMBERS -->
-<div class="bg-numbers" id="bgNumbers"></div>
-
-<!-- COMBO BANNER -->
-<div class="combo-banner" id="comboBanner">☄️ Combo x<span id="comboNum">0</span>!</div>
-
-<!-- FEEDBACK OVERLAY -->
-<div class="feedback-overlay">
-  <div class="feedback-msg" id="feedbackMsg">✓</div>
+<!-- HUD -->
+<div id="hud-bar">
+  <button id="hud-back-btn">←</button>
+  <span id="hud-title-txt">History of Zero</span>
+  <div id="hud-xp-bar"><div id="hud-xp-fill" style="width:0%"></div></div>
+  <span id="hud-xp-txt">0 XP</span>
 </div>
 
-<!-- LEVEL UP MODAL -->
-<div class="modal-overlay" id="levelUpModal">
-  <div class="modal-box">
-    <div style="font-size:4rem">🚀</div>
-    <h2>Level Up!</h2>
-    <p id="levelUpText">You reached Level <strong id="newLevelNum">2</strong>!</p>
-    <button class="btn btn-primary" onclick="window.closeModal('levelUpModal')">Keep Going! 🚀</button>
+<!-- ═══════ INTRO ═══════ -->
+<div id="intro" class="screen active">
+  <div class="bg-pattern">
+    <div class="bg-circle" style="width:600px;height:600px;background:var(--gold);top:-200px;right:-200px;"></div>
+    <div class="bg-circle" style="width:400px;height:400px;background:var(--teal);bottom:-150px;left:-150px;"></div>
+  </div>
+  <div style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;">
+    <div class="intro-zero" style="opacity:0;animation:fade-up 1s ease .3s forwards;">0</div>
+    <div class="intro-title" style="opacity:0;animation:fade-up 1s ease .9s forwards;">History of Zero</div>
+    <div class="intro-sub" style="opacity:0;animation:fade-up 1s ease 1.3s forwards;">A 5,000-Year Journey Through Nothing</div>
+    <div class="intro-badges" style="opacity:0;animation:fade-up 1s ease 1.6s forwards;">
+      <span class="intro-badge">📖 Story Chapters</span>
+      <span class="intro-badge">🧩 Drag & Drop</span>
+      <span class="intro-badge">🃏 Memory Game</span>
+      <span class="intro-badge">📅 Timeline Sort</span>
+      <span class="intro-badge">❓ Quiz</span>
+    </div>
+    <button class="btn btn-gold" id="btn-begin" style="opacity:0;animation:fade-up 1s ease 2s forwards;">Begin the Journey ✦</button>
+    <div style="margin-top:14px;font-size:.8rem;color:var(--text3);font-style:italic;opacity:0;animation:fade-up 1s ease 2.4s forwards;">4 Eras · Simulations · 4 Game Types · Complete History</div>
   </div>
 </div>
 
-<!-- GAME OVER MODAL -->
-<div class="modal-overlay" id="gameOverModal">
-  <div class="modal-box">
-    <div style="font-size:4rem">🌌</div>
-    <h2>Time's Up!</h2>
-    <p id="gameOverText">You scored <strong id="goScore">0</strong> points!</p>
-    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-      <button class="btn btn-primary" onclick="window.closeModal('gameOverModal');window.showScreen('menu-screen')">Menu</button>
-      <button class="btn btn-success" id="playAgainBtn">Play Again</button>
+<!-- ═══════ ERA SELECT ═══════ -->
+<div id="era-screen" class="screen" style="padding-top:60px;">
+  <div style="width:100%;max-width:640px;display:flex;flex-direction:column;align-items:center;">
+    <div class="era-title">⟡ Choose Your Era ⟡</div>
+    <div class="era-sub">Journey through 5,000 years of zero's history</div>
+    <div class="era-grid" id="era-grid"></div>
+    <div style="margin-top:16px;display:flex;gap:10px;align-items:center;">
+      <span style="font-size:.82rem;color:var(--text3);">Total XP:</span>
+      <span style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:900;color:var(--gold);" id="total-xp-display">0</span>
     </div>
   </div>
 </div>
 
-<!-- ============================================================
-     SCREEN: WELCOME
-     ============================================================ -->
-<div class="screen active" id="welcome-screen">
-  <div style="height:40px"></div>
-  <div class="logo">🚀 Table Master Pro</div>
-  <div class="subtitle">Learn Multiplication Through Play!</div>
-  <div style="height:24px"></div>
-  <div style="font-family:var(--font);font-weight:700;font-size:1rem;color:var(--text-light);text-align:center">Choose your age group to begin:</div>
-  <div class="age-grid">
-    <div class="age-card" onclick="window.selectAge(0,this)">
-      <div class="emoji">🌟</div>
-      <h3>Age 5–7</h3>
-      <p>Beginner · Tables 1–5</p>
-    </div>
-    <div class="age-card" onclick="window.selectAge(1,this)">
-      <div class="emoji">🚀</div>
-      <h3>Age 8–10</h3>
-      <p>Intermediate · Tables 2–15</p>
-    </div>
-    <div class="age-card" onclick="window.selectAge(2,this)">
-      <div class="emoji">👨🚀</div>
-      <h3>Age 11–14</h3>
-      <p>Advanced · Tables 5–20 × 12</p>
-    </div>
-  </div>
-  <div style="height:28px"></div>
-  <button class="btn btn-primary" style="font-size:1.1rem;padding:14px 40px" onclick="window.goToMenu()">Start Learning! 🚀</button>
-  <div style="height:16px"></div>
-  <button class="btn btn-outline" style="font-size:0.9rem" onclick="window.showScreen('dashboard-screen')">📊 My Progress</button>
-</div>
-
-<!-- ============================================================
-     SCREEN: MAIN MENU
-     ============================================================ -->
-<div class="screen" id="menu-screen">
-  <div style="width:100%;max-width:800px">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px">
-      <div class="logo" style="font-size:1.8rem">🚀 Table Master Pro</div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <div class="hud-chip"><span class="icon">⭐</span><span id="menu-xp">0 XP</span></div>
-        <div class="hud-chip"><span class="icon">🏅</span>Level <span id="menu-level">1</span></div>
-        <div class="hud-chip"><span class="icon">🎯</span><span id="menu-acc">--%</span></div>
+<!-- ═══════ SCENE / STORY ═══════ -->
+<div id="scene-screen" class="screen" style="padding:0;justify-content:flex-start;">
+  <canvas class="scene-canvas" id="scene-canvas"></canvas>
+  <div class="scene-overlay"></div>
+  <div class="scene-content" id="scene-content">
+    <span class="scene-era-badge" id="scene-badge">Era 1</span>
+    <div class="scene-chapter" id="scene-chapter">Chapter</div>
+    <div class="scene-sim-area" id="scene-sim"></div>
+    <div class="story-box" id="story-box">
+      <div class="story-narrator" id="story-narrator">NARRATOR</div>
+      <div class="story-text" id="story-text"></div>
+      <div class="story-btns">
+        <button class="btn btn-ghost btn-sm" id="btn-story-skip">Skip</button>
+        <button class="btn btn-teal btn-sm" id="btn-story-next">Continue ▶</button>
       </div>
     </div>
-    <div class="xp-bar-wrap" style="max-width:100%;margin-bottom:20px"><div class="xp-bar-fill" id="menuXpBar" style="width:0%"></div></div>
-
-    <div style="font-family:var(--font);font-weight:800;font-size:1.1rem;color:var(--text);margin-bottom:12px">🎮 Choose a Game:</div>
-    <div class="games-grid">
-      <div class="game-card" onclick="window.startGame(2)"><div class="g-icon">🛸</div><h4>Drag & Match Board</h4></div>
-      <div class="game-card" onclick="window.startGame(3)"><div class="g-icon">🪐</div><h4>Visual Builder</h4></div>
-      <div class="game-card" onclick="window.startGame(4)"><div class="g-icon">☄️</div><h4>Speed Tap Challenge</h4></div>
-      <div class="game-card" onclick="window.startGame(5)"><div class="g-icon">🌙</div><h4>Memory Flip</h4></div>
-      <div class="game-card" onclick="window.startGame(6)"><div class="g-icon">🛰️</div><h4>Table Runner</h4></div>
-      <div class="game-card" onclick="window.startGame(7)"><div class="g-icon">🌌</div><h4>Grid Challenge</h4></div>
-      <div class="game-card" style="border-color:var(--accent);background:#FFFBEE" onclick="window.showScreen('practice-screen')"><div class="g-icon">🔭</div><h4>Practice Mode</h4></div>
-    </div>
-    <div style="height:20px"></div>
-    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-      <button class="btn btn-outline" onclick="window.showScreen('dashboard-screen')">📊 Dashboard</button>
-      <button class="btn btn-outline" onclick="window.showScreen('welcome-screen')">👤 Change Age</button>
-    </div>
   </div>
 </div>
 
-<!-- ============================================================
-     SCREEN: GAME 2 — DRAG & MATCH
-     ============================================================ -->
-<div class="screen" id="game2-screen">
-  <div style="width:100%;max-width:540px">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px">
-      <button class="back-btn" onclick="window.exitGame()">← Back</button>
-      <div style="display:flex;gap:8px">
-        <div class="hud-chip"><span class="icon">⭐</span><span id="g2-xp">0</span></div>
-        <div class="hud-chip"><span class="icon">🎯</span><span id="g2-score">0/0</span></div>
+<!-- ═══════ GAME TYPE PICKER ═══════ -->
+<div id="gamepick-screen" class="screen game-type-screen" style="padding-top:70px;">
+  <div style="width:100%;max-width:520px;display:flex;flex-direction:column;align-items:center;gap:16px;">
+    <div style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:var(--text);text-align:center;" id="gamepick-title">Era Complete!</div>
+    <div style="font-size:.95rem;color:var(--text2);text-align:center;font-style:italic;" id="gamepick-sub">Choose how to prove your knowledge</div>
+    <div class="game-type-grid" id="gamepick-grid">
+      <div class="game-type-card" data-type="quiz">
+        <div class="game-type-icon">❓</div>
+        <div class="game-type-name">Quiz</div>
+        <div class="game-type-desc">Answer multiple-choice questions about zero's history</div>
+      </div>
+      <div class="game-type-card" data-type="drag">
+        <div class="game-type-icon">🧩</div>
+        <div class="game-type-name">Drag & Drop</div>
+        <div class="game-type-desc">Match key facts to the correct civilization or era</div>
+      </div>
+      <div class="game-type-card" data-type="memory">
+        <div class="game-type-icon">🃏</div>
+        <div class="game-type-name">Memory Cards</div>
+        <div class="game-type-desc">Flip and match pairs of terms and definitions</div>
+      </div>
+      <div class="game-type-card" data-type="timeline">
+        <div class="game-type-icon">📅</div>
+        <div class="game-type-name">Timeline Sort</div>
+        <div class="game-type-desc">Drag events into the correct chronological order</div>
       </div>
     </div>
-    <div style="font-family:var(--font);font-weight:700;font-size:1.1rem;color:var(--text);text-align:center;margin-bottom:16px">Drag the answers to match the equations!</div>
-    <div class="match-area">
-      <div class="match-col" id="matchEquations"></div>
-      <div class="match-col" id="matchAnswers"></div>
-    </div>
-    <div style="height:16px"></div>
-    <div style="text-align:center"><button class="btn btn-success" id="g2CheckBtn" onclick="window.checkMatchGame()">Check Answers ✓</button></div>
   </div>
 </div>
 
-<!-- ============================================================
-     SCREEN: GAME 3 — VISUAL BUILDER
-     ============================================================ -->
-<div class="screen" id="game3-screen">
-  <div style="width:100%;max-width:520px">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px">
-      <button class="back-btn" onclick="window.exitGame()">← Back</button>
-      <div style="display:flex;gap:8px">
-        <div class="hud-chip"><span class="icon">⭐</span><span id="g3-xp">0</span></div>
-        <div class="hud-chip"><span class="icon">🎯</span><span id="g3-score">0</span></div>
-      </div>
+<!-- ═══════ QUIZ ═══════ -->
+<div id="quiz-screen" class="screen" style="padding-top:70px;">
+  <div class="quiz-inner">
+    <div class="quiz-hud card">
+      <span class="quiz-era-tag" id="quiz-era-tag" style="color:var(--gold)">ERA 1</span>
+      <div class="quiz-progress" style="flex:1;margin:0 8px;"><div class="quiz-progress-fill" id="quiz-prog-fill" style="background:var(--gold);width:0%"></div></div>
+      <span class="quiz-combo" id="quiz-combo-txt"></span>
+      <span class="quiz-xp" id="quiz-xp-txt">0 XP</span>
     </div>
-    <div class="visual-container" id="visualContainer">
-      <div class="visual-question" id="visualQuestion"></div>
-      <div class="groups-display" id="groupsDisplay"></div>
-      <div style="font-family:var(--font);font-weight:700;font-size:1rem;color:var(--text-light);margin-bottom:8px">What is the total?</div>
-      <div class="ans-btns" id="visualAnsBtns"></div>
-    </div>
+    <div class="quiz-q" id="quiz-q-text">Loading question...</div>
+    <div class="quiz-opts" id="quiz-opts"></div>
+    <div class="quiz-fact-box" id="quiz-fact"></div>
   </div>
 </div>
 
-<!-- ============================================================
-     SCREEN: GAME 4 — SPEED TAP
-     ============================================================ -->
-<div class="screen" id="game4-screen">
-  <div style="width:100%;max-width:480px">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
-      <button class="back-btn" onclick="window.exitGame()">← Back</button>
-      <div style="display:flex;gap:8px">
-        <div class="hud-chip"><span class="icon">⭐</span><span id="g4-xp">0</span></div>
-        <div class="hud-chip"><span class="icon">🔥</span><span id="g4-combo">0</span></div>
-        <div class="hud-chip"><span class="icon">⏱️</span><span id="g4-time">60s</span></div>
-      </div>
+<!-- ═══════ DRAG & DROP GAME ═══════ -->
+<div id="drag-screen" class="screen" style="padding-top:70px;">
+  <div class="drag-inner">
+    <div class="drag-title" id="drag-title">Match the Facts</div>
+    <div class="drag-subtitle" id="drag-subtitle">Drag each item to the correct category</div>
+    <div class="card" style="padding:12px;">
+      <div style="font-size:.72rem;color:var(--text3);text-align:center;margin-bottom:8px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;">Items to Sort</div>
+      <div class="drag-items" id="drag-items"></div>
     </div>
-    <div class="speed-arena">
-      <div class="speed-timer-bar"><div class="speed-timer-fill" id="speedTimerFill" style="width:100%"></div></div>
-      <div class="speed-question" id="speedQuestion">? × ? = ?</div>
-      <div style="font-size:0.85rem;color:var(--text-light);font-weight:600;margin-bottom:10px">Tap the correct answer!</div>
-      <div class="speed-answers" id="speedAnswers"></div>
-    </div>
-    <div style="text-align:center;margin-top:12px;font-family:var(--font);font-weight:700;font-size:1rem;color:var(--text-light)">Score: <span id="g4-score">0</span></div>
-  </div>
-</div>
-
-<!-- ============================================================
-     SCREEN: GAME 5 — MEMORY FLIP
-     ============================================================ -->
-<div class="screen" id="game5-screen">
-  <div style="width:100%;max-width:500px">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px">
-      <button class="back-btn" onclick="window.exitGame()">← Back</button>
-      <div style="display:flex;gap:8px">
-        <div class="hud-chip"><span class="icon">⭐</span><span id="g5-xp">0</span></div>
-        <div class="hud-chip"><span class="icon">🃏</span><span id="g5-pairs">0/0</span></div>
-      </div>
-    </div>
-    <div style="text-align:center;font-family:var(--font);font-weight:700;font-size:1rem;color:var(--text-light);margin-bottom:12px">Match each equation with its answer!</div>
-    <div class="memory-grid" id="memoryGrid"></div>
-  </div>
-</div>
-
-<!-- ============================================================
-     SCREEN: GAME 6 — TABLE RUNNER
-     ============================================================ -->
-<div class="screen" id="game6-screen">
-  <div style="width:100%;max-width:480px">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
-      <button class="back-btn" onclick="window.exitGame()">← Back</button>
-      <div style="display:flex;gap:8px">
-        <div class="hud-chip"><span class="icon">⭐</span><span id="g6-xp">0</span></div>
-        <div class="hud-chip"><span class="icon">📏</span><span id="g6-dist">0m</span></div>
-      </div>
-    </div>
-    <div class="runner-arena" id="runnerArena">
-      <div class="runner-speed"></div>
-      <div class="runner-character" id="runnerChar">👨🚀</div>
-      <div class="runner-ground"></div>
-      <div class="runner-obstacle" id="runnerObstacle" style="display:none"></div>
-    </div>
-    <div style="text-align:center;font-family:var(--font);font-weight:800;font-size:1.1rem;color:var(--primary);margin:10px 0 6px" id="runnerQ">?</div>
-    <div class="runner-ans-row" id="runnerAns"></div>
-  </div>
-</div>
-
-<!-- ============================================================
-     SCREEN: GAME 7 — GRID CHALLENGE
-     ============================================================ -->
-<div class="screen" id="game7-screen">
-  <div style="width:100%;max-width:500px">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
-      <button class="back-btn" onclick="window.exitGame()">← Back</button>
-      <div style="display:flex;gap:8px">
-        <div class="hud-chip"><span class="icon">⭐</span><span id="g7-xp">0</span></div>
-        <div class="hud-chip"><span class="icon">🎯</span><span id="g7-score">0</span></div>
-      </div>
-    </div>
-    <div class="grid-instruction" id="gridInstruction">Select all multiples of 7</div>
-    <div class="number-grid" id="numberGrid"></div>
-    <div style="height:14px"></div>
-    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-      <button class="btn btn-success" onclick="window.checkGrid()">Check ✓</button>
-      <button class="btn btn-outline" onclick="window.nextGridRound()">Next →</button>
+    <div class="drop-zones" id="drop-zones"></div>
+    <div class="drag-result" id="drag-result"></div>
+    <div style="display:flex;gap:8px;justify-content:center;" id="drag-btns">
+      <button class="btn btn-gold btn-sm" id="drag-check-btn" style="display:none;">Check Answers ✓</button>
+      <button class="btn btn-ghost btn-sm" id="drag-reset-btn">Reset</button>
     </div>
   </div>
 </div>
 
-<!-- ============================================================
-     SCREEN: PRACTICE MODE
-     ============================================================ -->
-<div class="screen" id="practice-screen">
-  <div style="width:100%;max-width:560px">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px">
-      <button class="back-btn" onclick="window.showScreen('menu-screen')">← Back</button>
-      <div class="hud-chip"><span class="icon">🔭</span>Practice Mode</div>
+<!-- ═══════ MEMORY GAME ═══════ -->
+<div id="memory-screen" class="screen" style="padding-top:70px;">
+  <div class="memory-inner">
+    <div class="memory-title">Memory Match</div>
+    <div class="memory-subtitle" id="memory-subtitle">Match each term to its definition</div>
+    <div class="memory-stats">
+      <div class="memory-stat"><div class="memory-stat-val" id="mem-pairs">0/8</div><div class="memory-stat-lbl">Matched</div></div>
+      <div class="memory-stat"><div class="memory-stat-val" id="mem-flips">0</div><div class="memory-stat-lbl">Flips</div></div>
+      <div class="memory-stat"><div class="memory-stat-val" id="mem-score">0</div><div class="memory-stat-lbl">Score</div></div>
     </div>
-    <div style="font-family:var(--font);font-weight:800;font-size:1.4rem;color:var(--text);margin-bottom:6px">Choose a Table to Practice</div>
-    <div style="font-size:0.9rem;color:var(--text-light);font-weight:600;margin-bottom:14px">Green = mastered in games</div>
-    <div class="practice-table-list" id="practiceTableList"></div>
-    <div id="practiceSteps" style="display:none">
-      <div style="font-family:var(--font);font-weight:800;font-size:1.3rem;color:var(--primary);margin:16px 0 10px" id="practiceTitle">Table of 7</div>
-      <div id="practiceStepsList" style="display:flex;flex-direction:column;gap:8px"></div>
-      <div style="height:14px"></div>
-      <button class="btn btn-outline" onclick="document.getElementById('practiceSteps').style.display='none'">← Choose Another</button>
+    <div class="memory-grid" id="memory-grid"></div>
+    <div class="memory-win" id="memory-win">
+      <div style="font-size:2.5rem;margin-bottom:8px;">🎉</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;color:var(--green);margin-bottom:6px;">All Pairs Found!</div>
+      <div style="font-size:.9rem;color:var(--text2);" id="memory-win-msg"></div>
+      <button class="btn btn-teal btn-sm" id="mem-continue-btn" style="margin-top:12px;">Continue →</button>
+    </div>
+    <div style="text-align:center;">
+      <button class="btn btn-ghost btn-sm" id="mem-restart-btn">Restart</button>
     </div>
   </div>
 </div>
 
-<!-- ============================================================
-     SCREEN: DASHBOARD
-     ============================================================ -->
-<div class="screen" id="dashboard-screen">
-  <div style="width:100%;max-width:600px">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:8px">
-      <button class="back-btn" onclick="window.showScreen('menu-screen')">← Back</button>
-      <div style="font-family:var(--font);font-weight:800;font-size:1.5rem;color:var(--text)">🌌 My Progress</div>
+<!-- ═══════ TIMELINE SORT ═══════ -->
+<div id="timeline-screen" class="screen" style="padding-top:70px;">
+  <div class="timeline-inner">
+    <div class="timeline-title">Timeline Sort</div>
+    <div class="timeline-subtitle" id="tl-subtitle">Drag these events into chronological order (oldest → newest)</div>
+    <div class="timeline-list" id="timeline-list"></div>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-gold timeline-check-btn" id="tl-check-btn">Check Order ✓</button>
+      <button class="btn btn-ghost btn-sm" id="tl-shuffle-btn">Shuffle Again</button>
     </div>
-    <div class="dashboard-grid">
-      <div class="dash-card"><div class="big" id="dash-xp">0</div><div class="lbl">⭐ Total XP</div></div>
-      <div class="dash-card"><div class="big" id="dash-level">1</div><div class="lbl">🏆 Level</div></div>
-      <div class="dash-card"><div class="big" id="dash-acc">0%</div><div class="lbl">🎯 Accuracy</div></div>
-      <div class="dash-card"><div class="big" id="dash-streak">0</div><div class="lbl">🔥 Best Streak</div></div>
-      <div class="dash-card"><div class="big" id="dash-mastered">0</div><div class="lbl">📚 Tables Mastered</div></div>
-      <div class="dash-card"><div class="big" id="dash-highest">1</div><div class="lbl">📈 Highest Table</div></div>
+    <div class="timeline-result card" id="tl-result" style="padding:14px;display:none;text-align:center;"></div>
+    <button class="btn btn-teal btn-sm" id="tl-continue-btn" style="display:none;margin:0 auto;">Continue →</button>
+  </div>
+</div>
+
+<!-- ═══════ COMPLETE ═══════ -->
+<div id="complete-screen" class="screen">
+  <div class="complete-inner">
+    <div class="complete-symbol" id="complete-sym">🌟</div>
+    <div class="complete-title" id="complete-title">Era Complete!</div>
+    <div class="xp-burst" id="complete-xp">+200 XP</div>
+    <div class="complete-msg" id="complete-msg">You have mastered this era of zero's history.</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+      <button class="btn btn-gold" id="btn-next-era">Next Era →</button>
+      <button class="btn btn-ghost" id="btn-back-eras">All Eras</button>
     </div>
-    <div style="font-family:var(--font);font-weight:700;font-size:1rem;color:var(--text-light);margin:20px 0 10px">Tables Progress:</div>
-    <div class="table-badges" id="tableBadges"></div>
-    <div style="height:16px"></div>
-    <button class="btn btn-primary" onclick="window.showScreen('menu-screen')">Back to Menu</button>
   </div>
 </div>
 
